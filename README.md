@@ -1,78 +1,280 @@
-<p align="center"><img src="https://res.cloudinary.com/dtfbvvkyp/image/upload/v1566331377/laravel-logolockup-cmyk-red.svg" width="400"></p>
+# Ecommerce-Multi - Plataforma E-Commerce Multivendor Completa
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/d/total.svg" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/v/stable.svg" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/license.svg" alt="License"></a>
-</p>
+## 📋 Descripción
 
-## About Laravel
+Plataforma e-commerce multivendor profesional desarrollada en Laravel 8 (basada en 6Valley). Sistema integral que soporta múltiples vendedores, productos físicos y digitales, gestión de deliveries, wallet system, loyalty points, cupones, flash deals y 12+ pasarelas de pago. Incluye API REST con Passport/Sanctum para integración con apps móviles.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 🚀 Tipo de Proyecto
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+**Marketplace E-Commerce** - Plataforma Multivendor/Multi-Seller (6Valley Architecture)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 🛠️ Stack Tecnológico
 
-## Learning Laravel
+- **Laravel 8.65+** (PHP 7.4 | 8.0+)
+- **MySQL** - Base de datos relacional
+- **Vue.js 2.5.17** - Frontend reactivo
+- **Laravel Passport** - OAuth2 API authentication
+- **Laravel Sanctum** - API token authentication
+- **AWS S3** - Cloud storage
+- **Firebase** - Analytics y notificaciones
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 🏗️ Arquitectura Modular MVC
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 1500 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```
+Controllers (157 total)
+├── Admin (50+)     → Gestión plataforma
+├── Seller (15+)    → Dashboard vendedor
+├── Customer (3)    → Cuenta cliente
+├── Web (8)         → Storefront
+├── API v1 (22)     → REST API v1
+├── API v2 (3)      → REST API v2
+└── Payment (12+)   → Gateways
+    ↓
+Models (54) → Eloquent ORM
+    ↓
+Database (103 migraciones)
+```
 
-## Laravel Sponsors
+## ✨ Características Principales
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+### 🛒 E-Commerce Avanzado
+- Productos físicos y digitales
+- Multi-variant (color, tamaño, etc.)
+- Categorías jerárquicas (3 niveles)
+- Brands con imágenes
+- Stock management automático
+- Reviews y ratings
+- Wishlist
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[British Software Development](https://www.britishsoftware.co)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- [UserInsights](https://userinsights.com)
-- [Fragrantica](https://www.fragrantica.com)
-- [SOFTonSOFA](https://softonsofa.com/)
-- [User10](https://user10.com)
-- [Soumettre.fr](https://soumettre.fr/)
-- [CodeBrisk](https://codebrisk.com)
-- [1Forge](https://1forge.com)
-- [TECPRESSO](https://tecpresso.co.jp/)
-- [Runtime Converter](http://runtimeconverter.com/)
-- [WebL'Agence](https://weblagence.com/)
-- [Invoice Ninja](https://www.invoiceninja.com)
-- [iMi digital](https://www.imi-digital.de/)
-- [Earthlink](https://www.earthlink.ro/)
-- [Steadfast Collective](https://steadfastcollective.com/)
-- [We Are The Robots Inc.](https://watr.mx/)
-- [Understand.io](https://www.understand.io/)
-- [Abdel Elrafa](https://abdelelrafa.com)
-- [Hyper Host](https://hyper.host)
-- [Appoly](https://www.appoly.co.uk)
-- [OP.GG](https://op.gg)
+### 👔 Sistema Multivendor
+- Registro y aprobación de sellers
+- Dashboard con analytics
+- Seller wallet con comisiones
+- Shop pages personalizadas
+- Productos por seller
+- Earnings y payouts
 
-## Contributing
+### 💳 Pagos (12+ Gateways)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+**Internacionales:**
+- Stripe (stripe/stripe-php v7.107)
+- PayPal (paypal/rest-api-sdk-php v1.14)
+- Razorpay (India)
+- Flutterwave (África)
 
-## Code of Conduct
+**Regionales:**
+- Paystack (África)
+- MercadoPago (Latam)
+- Paytm (India)
+- SSLCommerz (Bangladesh)
+- Bkash (Bangladesh)
+- Fawry (Egipto)
+- PayTabs (Medio Oriente)
+- SenangPay (Malasia)
+- LiqPay (Europa del Este)
+- Paymob (Egipto)
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+**Offline:**
+- Cash on Delivery (COD)
+- Digital Wallet
 
-## Security Vulnerabilities
+### 🚚 Delivery Management
+- Personal de delivery dedicado
+- Asignación de entregas
+- Tracking de rutas
+- Dashboard para delivery
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 🎯 Marketing
+- Flash Deals (tiempo limitado)
+- Deal of the Day
+- Cupones con límites
+- Banners promocionales
+- Newsletter
 
-## License
+### 👥 Clientes
+- Loyalty Points (earn/redeem)
+- Customer Wallet prepago
+- Múltiples direcciones
+- Support tickets
+- Solicitudes de reembolso
+- Social login (Google, Facebook)
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 📱 API REST (2 versiones)
+- API v1 con 22 endpoints
+- API v2 con 3 endpoints
+- Laravel Passport (OAuth2)
+- Laravel Sanctum (tokens)
+
+### 💼 Admin Features
+- Dashboard con analytics
+- Business settings
+- Gestión de sellers, clientes, delivery
+- Configuración de pagos y envíos
+- Multi-currency y multi-language
+- Reportes y métricas
+- POS System
+- File Manager
+
+### 🔄 Operaciones
+- Refund System completo
+- Chat seller-customer
+- SMS notifications (Nexmo/Twilio)
+- Email notifications
+- Maintenance mode
+- Installation wizard
+
+## 🗄️ Base de Datos (103 Migraciones)
+
+**54 Modelos principales:**
+- User, Seller, Admin, DeliveryMan
+- Product, Category, Brand
+- Order, OrderDetail, OrderTransaction
+- Cart, Wishlist
+- Coupon, FlashDeal, DealOfTheDay
+- Review, CustomerWallet, LoyaltyPointTransaction
+- DeliveryZipCode, ShippingMethod
+- SupportTicket, Refund, RefundRequest
+- BusinessSetting, Currency, SoftCredentials
+- ChatSeller, CustomerConversation
+- Banner, Notification
+- y más...
+
+## 🔧 Instalación
+
+```bash
+# 1. Clonar
+git clone https://github.com/dannyggg3/ecommerce-multi.git
+cd ecommerce-multi
+
+# 2. Dependencias
+composer install
+npm install && npm run dev
+
+# 3. Configurar
+cp .env.example .env
+php artisan key:generate
+
+# 4. Base de datos
+php artisan migrate --seed
+
+# 5. Passport (API)
+php artisan passport:install
+
+# 6. Storage
+php artisan storage:link
+
+# 7. Ejecutar
+php artisan serve
+```
+
+## 🔌 API Endpoints
+
+**Autenticación:**
+- `POST /api/v1/auth/register`
+- `POST /api/v1/auth/login`
+
+**Productos:**
+- `GET /api/v1/products/latest`
+- `GET /api/v1/products/{id}`
+- `GET /api/v1/categories`
+
+**Órdenes:**
+- `POST /api/v1/customer/order/place`
+- `GET /api/v1/customer/order/list`
+
+**Seller API:**
+- `GET /api/v1/seller/products`
+- `POST /api/v1/seller/product/upload`
+
+## 💻 Uso
+
+### Acceso al Sistema
+
+- **Admin:** `/admin`
+- **Seller:** `/seller`
+- **Customer:** `/`
+- **Delivery:** `/delivery-man`
+
+### Configurar Stripe
+
+```bash
+# .env
+STRIPE_KEY=pk_live_...
+STRIPE_SECRET=sk_live_...
+```
+
+### Configurar AWS S3
+
+```bash
+AWS_ACCESS_KEY_ID=
+AWS_SECRET_ACCESS_KEY=
+AWS_DEFAULT_REGION=us-east-1
+AWS_BUCKET=
+```
+
+## 📊 Estadísticas
+
+| Métrica | Valor |
+|---------|-------|
+| Models | 54 |
+| Controllers | 157 |
+| Migrations | 103 |
+| API Endpoints | 40+ |
+| Payment Gateways | 12+ |
+| Countries Supported | Global |
+
+## 🔒 Seguridad
+
+- ✅ Laravel Passport (OAuth2)
+- ✅ Sanctum (API tokens)
+- ✅ Multi-guard authentication
+- ✅ CORS middleware
+- ✅ CSRF protection
+- ✅ Email verification
+- ✅ Password reset con tokens
+- ✅ Social login seguro
+
+**Recomendaciones:**
+- [ ] Rate limiting en API
+- [ ] 2FA para admin/sellers
+- [ ] Auditoría de logs
+- [ ] Encriptación de datos sensibles
+
+## 📈 Mejoras Futuras
+
+- Actualizar a Laravel 10+
+- GraphQL API
+- WebSockets para chat real-time
+- Progressive Web App (PWA)
+- Machine Learning recomendaciones
+- Multi-warehouse
+- Dropshipping integration
+- Subscription products
+
+## 🛠️ Troubleshooting
+
+| Problema | Solución |
+|----------|----------|
+| Error Passport | `php artisan passport:install --force` |
+| S3 upload fail | Verificar AWS credentials |
+| PDF no genera | Instalar mpdf/dompdf |
+| SMS no envía | Configurar Nexmo/Twilio |
+
+## 📚 Referencias
+
+- [Laravel 8 Docs](https://laravel.com/docs/8.x)
+- [Laravel Passport](https://laravel.com/docs/8.x/passport)
+- [Stripe API](https://stripe.com/docs/api)
+- [AWS S3 Laravel](https://laravel.com/docs/8.x/filesystem#s3-driver-configuration)
+
+## 📄 Licencia
+
+MIT - Proyecto parte del portafolio de dannyggg3
+
+## 👤 Autor
+
+**dannyggg3** - [@dannyggg3](https://github.com/dannyggg3)
+
+---
+
+⭐ Plataforma e-commerce multivendor enterprise-ready con 12+ gateways de pago, API REST y gestión completa de delivery
